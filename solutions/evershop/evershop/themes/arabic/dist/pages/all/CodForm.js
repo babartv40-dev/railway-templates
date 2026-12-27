@@ -56,14 +56,22 @@ function CodForm() {
     const [state, setState] = (0, react_1.useState)('');
     const [done, setDone] = (0, react_1.useState)('');
     (0, react_1.useEffect)(() => {
-        const text = document.body.innerText || '';
-        const skuMatch = text.match(/SKU\s*\n?\s*([A-Za-z0-9][A-Za-z0-9-_]*)/);
-        const priceMatch = text.match(/([\d,]+\.\d{2})\s*د\.ج/);
-        if (skuMatch && priceMatch && text.indexOf('أضف إلى السلة') >= 0) {
-            setSku(skuMatch[1]);
-            setPrice(parseFloat(priceMatch[1].replace(/,/g, '')));
-            setShow(true);
-        }
+        let tries = 0;
+        const timer = setInterval(() => {
+            tries++;
+            const text = document.body.innerText || '';
+            const skuMatch = text.match(/SKU\s*\n?\s*([A-Za-z0-9][A-Za-z0-9-_]*)/);
+            const priceMatch = text.match(/([\d,]+\.\d{2})\s*د\.ج/);
+            if (skuMatch && priceMatch && text.indexOf('أضف إلى السلة') >= 0) {
+                setSku(skuMatch[1]);
+                setPrice(parseFloat(priceMatch[1].replace(/,/g, '')));
+                setShow(true);
+                clearInterval(timer);
+            }
+            if (tries > 20)
+                clearInterval(timer);
+        }, 300);
+        return () => clearInterval(timer);
     }, []);
     if (!show)
         return null;
@@ -136,5 +144,5 @@ function CodForm() {
             state && react_1.default.createElement("p", { style: { color: '#b91c1c', marginBottom: '10px' } }, state),
             react_1.default.createElement("button", { type: "submit", style: { width: '100%', padding: '14px', background: '#16a34a', color: '#fff', border: 'none', borderRadius: '8px', fontSize: '18px', fontWeight: 'bold', cursor: 'pointer' } }, "\u062A\u0623\u0643\u064A\u062F \u0627\u0644\u0637\u0644\u0628")))));
 }
-exports.layout = { areaId: 'content', sortOrder: 50 };
+exports.layout = { areaId: 'body', sortOrder: 50 };
 //# sourceMappingURL=CodForm.js.map
