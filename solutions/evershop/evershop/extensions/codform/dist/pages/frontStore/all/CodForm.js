@@ -106,5 +106,5 @@ export default function CodForm() {
             state && React.createElement("p", { style: { color: '#b91c1c', marginBottom: '10px' } }, state),
             React.createElement("button", { type: "submit", style: { width: '100%', padding: '14px', background: '#16a34a', color: '#fff', border: 'none', borderRadius: '8px', fontSize: '18px', fontWeight: 'bold', cursor: 'pointer' } }, "\u062A\u0623\u0643\u064A\u062F \u0627\u0644\u0637\u0644\u0628")))));
 }
-export const layout = { areaId: 'body', sortOrder: 50 };
+export const layout = { areaId: 'productPageMiddleRight', sortOrder: 40 };
 //# sourceMappingURL=CodForm.js.map
