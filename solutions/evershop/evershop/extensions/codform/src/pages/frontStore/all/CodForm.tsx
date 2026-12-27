@@ -104,4 +104,4 @@ export default function CodForm() {
   );
 }
 
-export const layout = { areaId: 'body', sortOrder: 50 };
+export const layout = { areaId: 'productPageMiddleRight', sortOrder: 40 };
