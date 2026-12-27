@@ -23,8 +23,9 @@ export default function CodForm() {
         const timer = setInterval(() => {
             tries++;
             const text = document.body.innerText || '';
-            const skuMatch = text.match(/SKU\s*\n?\s*([A-Za-z0-9][A-Za-z0-9-_]*)/);
-            const priceMatch = text.match(/([\d,]+\.\d{2})\s*د\.ج/);
+            const html = document.documentElement.innerHTML || '';
+            const skuMatch = html.match(/"sku":"([A-Za-z0-9][A-Za-z0-9-_]*)"/) || text.match(/(?:SKU|الرمز)\s*:?\s*\n?\s*([A-Za-z0-9][A-Za-z0-9-_]*)/);
+            const priceMatch = html.match(/"price":\{"regular":\{"value":([\d.]+)/) || text.match(/([\d,]+\.\d{2})\s*د\.ج/);
             if (skuMatch && priceMatch && text.indexOf('أضف إلى السلة') >= 0) {
                 setSku(skuMatch[1]);
                 setPrice(parseFloat(priceMatch[1].replace(/,/g, '')));
