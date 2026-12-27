@@ -22,6 +22,9 @@ export default function CodForm() {
   const [done, setDone] = useState('');
 
   useEffect(() => {
+    let tries = 0;
+    const timer = setInterval(() => {
+    tries++;
     const text = document.body.innerText || '';
     const skuMatch = text.match(/SKU\s*\n?\s*([A-Za-z0-9][A-Za-z0-9-_]*)/);
     const priceMatch = text.match(/([\d,]+\.\d{2})\s*د\.ج/);
@@ -29,7 +32,11 @@ export default function CodForm() {
       setSku(skuMatch[1]);
       setPrice(parseFloat(priceMatch[1].replace(/,/g, '')));
       setShow(true);
+      clearInterval(timer);
     }
+    if (tries > 20) clearInterval(timer);
+    }, 300);
+    return () => clearInterval(timer);
   }, []);
 
   if (!show) return null;
@@ -96,4 +103,4 @@ export default function CodForm() {
   );
 }
 
-export const layout = { areaId: 'content', sortOrder: 50 };
+export const layout = { areaId: 'body', sortOrder: 50 };
