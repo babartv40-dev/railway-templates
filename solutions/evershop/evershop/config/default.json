@@ -1,5 +1,12 @@
 {
+  "shop": {
+    "language": "ar",
+    "currency": "DZD",
+    "name": "متجر تجريبي جزائري"
+  },
   "system": {
+    "theme": "arabic",
+    "cod": { "status": 1 },
     "file_storage": "local",
     "extensions": [
       {
